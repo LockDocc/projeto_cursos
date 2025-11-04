@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulário de Inscrição CATEC</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script defer src="js/inscricao.js"></script>
+</head>
+
+<body>
+    <header>
+        <a href="inscricoes.html" style="color: white; text-decoration: none;">
+            <h1>Inscrição para Cursos - CATEC</h1>
+        </a>
+    </header>
+
+    <main class="form-container">
+        <div class="form-card">
+          
+
+            <h2>Inscrição para o curso: <span id="nome-curso-form"></span></h2>
+
+            <form id="form-inscricao">
+
+                <input type="hidden" id="curso-selecionado" name="curso_id">
+                <input type="hidden" id="horario-selecionado-input" name="horario_id">
+
+                <div class="campo-form">
+                    <label>Horário Escolhido:</label>
+                    <p id="horario-exibido" style="font-weight: 600; color: #4b6cb7;"></p>
+                </div>
+
+                <div class="campo-form">
+                    <label for="nome">Nome Completo:</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+
+                <div class="campo-form">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="campo-form">
+                    <label for="telefone">Telefone:</label>
+                    <input type="tel" id="telefone" name="telefone" required>
+                </div>
+
+                <div class="botoes-form">
+                    <a id="link-voltar-rodape" href="#" class="btn-voltar">Voltar</a>
+                    
+                    <button type="submit">Finalizar Inscrição</button>
+                </div>
+            </form>
+            
+            <p id="mensagem-feedback" class="mensagem"></p>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 CATEC - Centro de Tecnologia</p>
+    </footer>
+</body>
+</html>

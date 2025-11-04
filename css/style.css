@@ -1,0 +1,581 @@
+/* ====== Estilos Gerais ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f6f7fb;
+  color: #333;
+  /* NOVO: Faz o body ocupar a altura mínima da tela */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NOVO: O main deve ocupar todo o espaço restante para empurrar o footer */
+.curso-container,
+.curso-detalhe,
+.form-container {
+  flex-grow: 1;
+  /* Faz o main crescer e ocupar o espaço */
+}
+
+
+
+header {
+  text-align: center;
+  padding: 20px;
+  background: #4b6cb7;
+  background: linear-gradient(to right, #4b6cb7, #182848);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+  /*Adiciona espaço abaixo do header, para que o conteúdo não fique escondido */
+  margin-bottom: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  /* Garante que fique acima de outros elementos */
+}
+
+/* Opcional: Ajuste o footer para que o padding não atrapalhe a quebra de linha */
+footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9em;
+  color: #777;
+  margin-top: auto;
+  /* Empurra o footer para o final */
+}
+
+/* ====== Container dos cursos ====== */
+.curso-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  padding: 40px;
+  justify-items: center;
+}
+
+/* ====== Cards ====== */
+/* ====== Cards ====== */
+.curso-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  padding: 25px;
+  text-align: center;
+  width: 280px;
+  height: 320px;
+  /* Altura fixa para alinhar todos os cards */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* Mantém o botão na base */
+  transition: all 0.3s ease;
+}
+
+.curso-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.curso-card img {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 15px auto;
+  /* Centraliza horizontalmente */
+  display: block;
+  /* Garante o alinhamento central */
+  object-fit: contain;
+  /* Evita distorções */
+}
+
+.curso-card h3 {
+  font-size: 1.1em;
+  color: #2a2a2a;
+  margin-bottom: 8px;
+}
+
+.curso-card p {
+  font-size: 0.9em;
+  color: #555;
+  flex-grow: 1;
+  /* Faz o texto ocupar o espaço intermediário */
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ====== Botão de Inscrição dentro do Card (Novo Seletor para o link <a>) ====== */
+.curso-card .btn-inscrever {
+  background-color: #4b6cb7;
+  color: #fff;
+  border: none;
+  padding: 12px 0;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  margin: 0 auto;
+  font-size: 0.9em;
+  font-weight: 600;
+  height: 45px;
+
+  /* Altura fixa do botão */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.curso-card .btn-inscrever:hover {
+  background-color: #182848;
+}
+
+/* ====== Detalhes do Curso ====== */
+.curso-detalhe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Centraliza verticalmente */
+  padding: 50px 20px;
+  min-height: calc(100vh - 150px);
+  /* Garante que fique centralizado mesmo com pouco conteúdo */
+}
+
+.info-curso {
+  background: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.info-curso img {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 20px;
+}
+
+.info-curso h2 {
+  font-size: 1.4em;
+  margin-bottom: 10px;
+}
+
+.info-curso p {
+  color: #555;
+  font-size: 0.95em;
+  margin-bottom: 20px;
+}
+
+.info-curso ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 25px;
+}
+
+.info-curso li {
+  background: #f6f7fb;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 10px;
+  color: #333;
+}
+
+.info-curso button {
+  background-color: #4b6cb7;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.info-curso button:hover {
+  background-color: #182848;
+}
+
+/* Ajuste visual dos botões */
+.btn-voltar-lista,
+#btnInscrever {
+  border-radius: 25px;
+  padding: 12px 28px;
+  font-weight: 600;
+  font-size: 1em;
+  transition: all 0.3s ease;
+}
+
+.btn-voltar-lista {
+  background-color: #ccc;
+  color: #333;
+  text-decoration: none;
+}
+
+.btn-voltar-lista:hover {
+  background-color: #b3b3b3;
+}
+
+#btnInscrever {
+  background-color: #4b6cb7;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+#btnInscrever:hover {
+  background-color: #182848;
+  transform: scale(1.05);
+}
+
+/* ====== Formulário de inscrição ====== */
+.form-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 450px;
+  width: 100%;
+  /* Removido o display: flex daqui, o 'gap' do flex será substituído pelo margin-bottom */
+  /* display: flex; 
+    flex-direction: column; */
+  gap: 15px;
+  /* Manter se quiser usar em outras coisas, mas o layout de form será no div */
+}
+
+/* Novo estilo para o grupo de campo */
+.campo-form {
+  display: flex;
+  /* Define o layout interno do campo */
+  flex-direction: column;
+  /* Rótulo acima da caixa de texto */
+  margin-bottom: 15px;
+  /* Cria espaço entre os campos */
+}
+
+/* Seletor existente para label e input/select */
+.form-card label {
+  color: #333;
+  margin-bottom: 5px;
+  /* Espaço entre o rótulo e o campo */
+}
+
+.form-card input,
+.form-card select {
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 1em;
+  transition: all 0.3s ease;
+}
+
+.form-card input:focus,
+.form-card select:focus {
+  border-color: #4b6cb7;
+  box-shadow: 0 0 5px rgba(75, 108, 183, 0.3);
+}
+
+.form-card button {
+  background-color: #4b6cb7;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.form-card button:hover {
+  background-color: #182848;
+}
+
+.mensagem {
+  text-align: center;
+  margin-top: 20px;
+  font-weight: 600;
+  color: #4b6cb7;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 400px;
+  margin: 10% auto;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.botoes-modal {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.botoes-modal button {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+#cancelarBtn {
+  background: #ccc;
+}
+
+#confirmarBtn {
+  background: #2c5bd9;
+  color: white;
+}
+
+/* ===== Horários (cartões clicáveis) ===== */
+.horarios-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.horario-card {
+  position: relative;
+  display: inline-block;
+}
+
+.horario-card input[type="radio"] {
+  display: none;
+}
+
+.horario-card label {
+  display: block;
+  padding: 12px 25px;
+  border-radius: 12px;
+  background: #f3f3f3;
+  color: #333;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.horario-card label:hover {
+  background: #e0e0e0;
+}
+
+.horario-card input[type="radio"]:checked+label {
+  background: #007bff;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 123, 255, 0.4);
+  transform: scale(1.05);
+}
+
+/* ===== Botão principal ===== */
+#btnInscrever {
+  display: block;
+  margin: 25px auto;
+  padding: 12px 30px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#btnInscrever:hover {
+  background: #0056b3;
+  transform: scale(1.05);
+}
+
+/* NOVO ESTILO: Botão de Voltar na página de inscrição */
+.btn-voltar {
+  display: block;
+  /* Ocupa a largura total para fácil clique */
+  text-align: left;
+  /* Alinha o texto à esquerda */
+  text-decoration: none;
+  /* Remove o sublinhado padrão */
+  color: #4b6cb7;
+  /* Cor principal do seu tema */
+  font-weight: 600;
+  margin-bottom: 25px;
+  /* Espaçamento abaixo dele */
+  transition: color 0.2s ease;
+}
+
+.btn-voltar:hover {
+  color: #182848;
+  /* Escurece um pouco ao passar o mouse */
+}
+
+/* Container para alinhar os botões na parte inferior do formulário */
+.botoes-form {
+  display: flex;
+  justify-content: space-between;
+  /* Espaça os botões */
+  gap: 15px;
+  /* Adiciona espaço entre os botões */
+  margin-top: 25px;
+}
+
+/* Estilo para o link 'Voltar' ser um botão secundário */
+.btn-voltar {
+  /* O SELETOR DEVE SER .btn-voltar e NÃO .form-card a */
+  background-color: #ccc;
+  /* Cor cinza (secundária) */
+  color: #333;
+
+  border: none;
+  padding: 10px;
+  border-radius: 25px;
+  cursor: pointer;
+  text-decoration: none;
+  /* Remove sublinhado */
+  text-align: center;
+
+  flex-grow: 1;
+  /* Permite que ocupe a metade do espaço */
+  transition: background-color 0.3s ease;
+}
+
+.btn-voltar:hover {
+  background-color: #b3b3b3;
+}
+
+/* Estilo para o botão de Submissão (Finalizar Inscrição) */
+.form-card button[type="submit"] {
+  /* Mantenha o seu estilo principal (cor azul) */
+  flex-grow: 1;
+  /* Permite que ocupe a outra metade do espaço */
+}
+
+.btn-voltar-lista {
+  /* Posiciona o botão à esquerda do contêiner principal */
+  display: inline-block;
+  max-width: 500px;
+  width: 100%;
+  margin-bottom: 20px;
+  padding-left: 20px;
+  /* Adiciona um pequeno recuo para alinhar com o conteúdo */
+
+  /* Estilização */
+  text-decoration: none;
+  color: #4b6cb7;
+  /* Cor principal */
+  font-weight: 600;
+  font-size: 1em;
+  transition: color 0.2s ease;
+}
+
+.btn-voltar-lista:hover {
+  color: #182848;
+}
+
+/* Ajuste no contêiner principal para alinhar o link de voltar */
+.curso-detalhe {
+  display: flex;
+  /* Centraliza o conteúdo (o link e o card) */
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 20px;
+}
+
+/* Estilo para garantir que o input radio não apareça e que o card seja o alvo do clique */
+.horario-card input[type="radio"] {
+  display: none;
+}
+
+/* Estilo para dar feedback visual quando o card for clicado */
+.horario-card.selecionado {
+  border: 2px solid #4b6cb7;
+  /* Cor principal de destaque */
+  background-color: #e6f0ff;
+  /* Fundo claro */
+  box-shadow: 0 0 8px rgba(75, 108, 183, 0.3);
+}
+
+/* Centralizar o conteúdo da página de inscrição */
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 150px);
+  /* Centraliza mesmo com pouco conteúdo */
+  padding: 40px 20px;
+}
+
+/* Caixa do formulário */
+form {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 480px;
+  width: 100%;
+  text-align: left;
+}
+
+/* Botões lado a lado e centralizados */
+.botoes {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+/* Estilo dos botões */
+.botoes button,
+.botoes a {
+  border-radius: 25px;
+  padding: 12px 28px;
+  font-weight: 600;
+  font-size: 1em;
+  transition: all 0.3s ease;
+}
+
+.botoes a {
+  background-color: #ccc;
+  color: #333;
+  text-decoration: none;
+}
+
+.botoes a:hover {
+  background-color: #b3b3b3;
+}
+
+.botoes button {
+  background-color: #4b6cb7;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.botoes button:hover {
+  background-color: #182848;
+  transform: scale(1.05);
+}
